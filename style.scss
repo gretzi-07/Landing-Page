@@ -1,0 +1,110 @@
+$primary-color: #f43f6a;
+$primary-hover: #e11d56;
+$dark-color: #212529;
+$white: #ffffff;
+
+.navbar {
+background: $white;
+box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+padding: 1rem 0;
+transition: all .3s ease;
+
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $primary-color !important;
+    transition: .3s;
+
+    span {
+        color: $dark-color;
+    }
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+.navbar-toggler {
+    border: none;
+
+    &:focus {
+        box-shadow: none;
+    }
+
+    i {
+        color: $primary-color;
+        font-size: 1.7rem;
+    }
+}
+
+.navbar-nav {
+    gap: .5rem;
+
+    .nav-item {
+
+        .nav-link {
+            color: $dark-color;
+            font-weight: 500;
+            position: relative;
+            padding: .5rem 1rem;
+            transition: .3s;
+
+            &:hover {
+                color: $primary-color !important;
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                width: 0;
+                height: 2px;
+                background: $primary-color;
+                transform: translateX(-50%);
+                transition: .3s;
+            }
+
+            &:hover::after {
+                width: 70%;
+            }
+
+            &.active {
+                color: $primary-color !important;
+
+                &::after {
+                    width: 70%;
+                }
+            }
+        }
+    }
+}
+
+
+}
+
+// Responsive
+@media (max-width: 991px) {
+
+
+.navbar {
+
+    .navbar-collapse {
+        margin-top: 1rem;
+        background: $white;
+        border-radius: 12px;
+        padding: 1rem;
+    }
+
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .nav-link {
+        padding: .75rem 0;
+    }
+}
+
+
+}
